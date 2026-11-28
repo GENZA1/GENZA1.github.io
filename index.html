@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GENZA1 — Official Site</title>
+<meta name="description" content="GENZA1 official site. MUSIC / SOUND / FOR A FARTHER WORLD — STILL RESONATING SOMEWHERE.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<style>
+  :root{
+    --bg:#000; --fg:#fff; --muted:rgba(255,255,255,.62);
+    --line:rgba(255,255,255,.28); --line-soft:rgba(255,255,255,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--fg);
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.9}
+  img{display:block;max-width:100%}
+  a{color:var(--fg);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Hero ---------- */
+  .hero{border-bottom:1px solid var(--line-soft)}
+  .hero img{width:100%;height:auto}
+  .hero-nav{display:flex;justify-content:center;gap:clamp(20px,6vw,64px);
+    padding:18px 16px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+  .hero-nav a{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted)}
+  .hero-nav a:hover{color:var(--fg)}
+
+  /* ---------- Sections ---------- */
+  section{padding:clamp(64px,10vw,120px) 0;border-bottom:1px solid var(--line-soft)}
+  .sec-head{display:flex;align-items:center;gap:18px;margin-bottom:44px}
+  .sec-head img{width:30px;height:30px;opacity:.9}
+  .sec-head h2{font-size:15px;font-weight:400;letter-spacing:.55em;text-transform:uppercase}
+  .sec-head .rule{flex:1;height:1px;background:var(--line)}
+
+  .tagline{font-size:clamp(15px,2.6vw,22px);letter-spacing:.34em;text-transform:uppercase;line-height:2.2}
+  .tagline.sub{color:var(--muted);margin-top:10px}
+  .about-text{margin-top:40px;max-width:720px;color:rgba(255,255,255,.88);font-size:15px}
+  .about-text .en{color:var(--muted);font-size:13.5px;margin-top:14px;letter-spacing:.04em}
+  .motto{margin-top:44px;border:1px solid var(--line);padding:28px 30px;max-width:720px}
+  .motto .jp{font-size:17px;letter-spacing:.12em}
+  .motto .en{color:var(--muted);font-size:13px;letter-spacing:.14em;margin-top:6px;text-transform:uppercase}
+  .profile{margin-top:44px;max-width:720px;border-top:1px solid var(--line-soft)}
+  .profile div{display:flex;gap:24px;padding:13px 2px;border-bottom:1px solid var(--line-soft);font-size:14px}
+  .profile dt{width:110px;flex:none;color:var(--muted);letter-spacing:.3em;text-transform:uppercase;font-size:11.5px;padding-top:3px}
+  .about-visual{margin-top:56px;border:1px solid var(--line-soft)}
+
+  /* ---------- Works ---------- */
+  .works{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:720px){.works{grid-template-columns:1fr}}
+  .work{border:1px solid var(--line-soft)}
+  .work img{width:100%;height:auto}
+  .work .meta{padding:20px 22px 24px;border-top:1px solid var(--line-soft)}
+  .work h3{font-size:17px;font-weight:400;letter-spacing:.28em;text-transform:uppercase}
+  .work p{color:var(--muted);font-size:13px;margin-top:6px;letter-spacing:.08em}
+
+  /* ---------- Links ---------- */
+  .links{border-top:1px solid var(--line-soft)}
+  .links a{display:flex;align-items:baseline;gap:26px;padding:22px 6px;
+    border-bottom:1px solid var(--line-soft);transition:background .25s}
+  .links a:hover{background:rgba(255,255,255,.05)}
+  .links .name{width:150px;flex:none;font-size:13px;letter-spacing:.4em;text-transform:uppercase}
+  .links .addr{color:var(--muted);font-size:14px;letter-spacing:.05em;word-break:break-all}
+  .links a:hover .addr{color:var(--fg)}
+  @media (max-width:560px){.links a{flex-direction:column;gap:2px}.links .name{width:auto}}
+
+  /* ---------- Footer ---------- */
+  footer{padding:72px 0 56px;text-align:center}
+  footer .icon{width:64px;height:64px;margin:0 auto 26px}
+  footer .logo{width:min(300px,70vw);margin:0 auto 30px}
+  footer .foot-tag{color:var(--muted);font-size:11px;letter-spacing:.42em;text-transform:uppercase;line-height:2.4}
+  footer .copy{color:rgba(255,255,255,.4);font-size:11.5px;letter-spacing:.24em;margin-top:26px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="img/banner.jpg" alt="GENZA1 — MUSIC / SOUND / FOR A FARTHER WORLD">
+  <nav class="hero-nav">
+    <a href="#about">About</a>
+    <a href="#works">Works</a>
+    <a href="#links">Links</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head">
+      <img src="img/icon-diamond.png" alt="">
+      <h2>About</h2>
+      <div class="rule"></div>
+    </div>
+
+    <p class="tagline">Music / Sound / For a Farther World</p>
+    <p class="tagline sub">Still Resonating Somewhere</p>
+
+    <div class="about-text">
+      <p>GENZA1（ゲンザイ）は、モノクロームな宇宙と結晶の世界観を軸に楽曲を制作するアーティスト。遠く離れた世界のどこかで、今も響き続けている音を探している。</p>
+      <p class="en">GENZA1 is an artist crafting music around a monochrome cosmos of crystals and starlight — searching for sounds that still resonate, somewhere in a farther world.</p>
+    </div>
+
+    <div class="motto">
+      <p class="jp">透き通る曲を作ることがモットー。</p>
+      <p class="en">Creating transparent, crystal-clear music</p>
+    </div>
+
+    <dl class="profile">
+      <div><dt>Name</dt><dd>GENZA1</dd></div>
+      <div><dt>Motto</dt><dd>透き通る曲を作ること</dd></div>
+      <div><dt>Contact</dt><dd>genzai.no.genzai@gmail.com</dd></div>
+    </dl>
+
+    <img class="about-visual" src="img/desktop.jpg" alt="GENZA1 key visual — monochrome cosmos">
+  </section>
+
+  <section id="works">
+    <div class="sec-head">
+      <img src="img/icon-diamond.png" alt="">
+      <h2>Works</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="works">
+      <article class="work">
+        <img src="img/work-clouded.jpg" alt="Clouded artwork">
+        <div class="meta">
+          <h3>Clouded</h3>
+          <p>Original track</p>
+        </div>
+      </article>
+      <article class="work">
+        <img src="img/work-untitled.jpg" alt="Untitled — in production">
+        <div class="meta">
+          <h3>Untitled</h3>
+          <p>制作中 — In production</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="sec-head">
+      <img src="img/icon-diamond.png" alt="">
+      <h2>Links</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="links">
+      <a href="mailto:genzai.no.genzai@gmail.com">
+        <span class="name">Gmail</span>
+        <span class="addr">genzai.no.genzai@gmail.com</span>
+      </a>
+      <a href="https://soundcloud.com/a6c8xlomnc4p" target="_blank" rel="noopener">
+        <span class="name">SoundCloud</span>
+        <span class="addr">soundcloud.com/a6c8xlomnc4p</span>
+      </a>
+      <a href="https://www.youtube.com/@genzai_no_genzai" target="_blank" rel="noopener">
+        <span class="name">YouTube</span>
+        <span class="addr">youtube.com/@genzai_no_genzai</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <img class="icon" src="img/icon.png" alt="GENZA1 icon">
+  <img class="logo" src="img/logo.png" alt="GENZA1">
+  <p class="foot-tag">Music / Sound / For a Farther World<br>Still Resonating Somewhere</p>
+  <p class="copy">© GENZA1</p>
+</footer>
+
+</body>
+</html>
