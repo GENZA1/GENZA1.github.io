@@ -54,9 +54,31 @@
   body{padding-top:58px}
   section{scroll-margin-top:70px}
 
+  /* ---------- Animation ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  .stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .stars span{position:absolute;border-radius:50%;background:#fff;opacity:.15;
+    animation:twinkle ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.08}to{opacity:.85}}
+  @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .menu-links a{position:relative}
+  .menu-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;
+    background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .menu-links a:hover::after{transform:scaleX(1)}
+  .links .name{position:relative}
+  .links .name::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;
+    background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+  .links a:hover .name::after{transform:scaleX(1)}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .stars{display:none}
+    .hero img{animation:none}
+  }
+
   /* ---------- Hero ---------- */
-  .hero{border-bottom:1px solid var(--line-soft)}
-  .hero img{width:100%;height:auto}
+  .hero{border-bottom:1px solid var(--line-soft);position:relative;overflow:hidden}
+  .hero img{width:100%;height:auto;animation:heroZoom 26s ease-in-out infinite alternate}
 
   /* ---------- Sections ---------- */
   section{padding:clamp(64px,10vw,120px) 0;border-bottom:1px solid var(--line-soft)}
@@ -233,6 +255,47 @@
       burger.setAttribute('aria-expanded', 'false');
     });
   });
+
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Stars twinkling over the hero banner */
+  if (!reduced) {
+    var hero = document.querySelector('.hero');
+    var stars = document.createElement('div');
+    stars.className = 'stars';
+    for (var i = 0; i < 70; i++) {
+      var s = document.createElement('span');
+      var size = (Math.random() * 1.8 + 0.6).toFixed(1);
+      s.style.left = (Math.random() * 100).toFixed(2) + '%';
+      s.style.top = (Math.random() * 100).toFixed(2) + '%';
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.animationDuration = (Math.random() * 3 + 2.4).toFixed(2) + 's';
+      s.style.animationDelay = (-Math.random() * 4).toFixed(2) + 's';
+      stars.appendChild(s);
+    }
+    hero.appendChild(stars);
+  }
+
+  /* Fade-in on scroll */
+  var targets = document.querySelectorAll('section > *, .work, footer > *');
+  targets.forEach(function (el, idx) {
+    el.classList.add('reveal');
+    el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
+  });
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
 </script>
 
 </body>
