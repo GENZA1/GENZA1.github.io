@@ -62,6 +62,7 @@
     animation:twinkle ease-in-out infinite alternate}
   @keyframes twinkle{from{opacity:.08}to{opacity:.85}}
   @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+  @keyframes heroFade{from{opacity:0}to{opacity:1}}
   .menu-links a{position:relative}
   .menu-links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;
     background:var(--fg);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
@@ -73,11 +74,13 @@
   @media (prefers-reduced-motion: reduce){
     .reveal{opacity:1;transform:none;transition:none}
     .stars{display:none}
+    .hero{animation:none}
     .hero img{animation:none}
   }
 
   /* ---------- Hero ---------- */
-  .hero{border-bottom:1px solid var(--line-soft);position:relative;overflow:hidden}
+  .hero{border-bottom:1px solid var(--line-soft);position:relative;overflow:hidden;
+    animation:heroFade 1.8s ease-out both}
   .hero img{width:100%;height:auto;animation:heroZoom 14s ease-in-out infinite alternate}
 
   /* ---------- Sections ---------- */
